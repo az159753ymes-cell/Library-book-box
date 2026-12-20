@@ -2392,7 +2392,7 @@
 
     <!-- 底部系統版本標示 -->
     <div class="p-4 text-xs text-[#5A786B] text-center font-medium">
-      圖書館系統 v4.1.83
+      圖書館系統 v4.1.84
     </div>
   </aside>
 
@@ -7486,13 +7486,13 @@
       const isG7P1 = isG7P1LibraryOrientation(className, slotKey);
       const isHistoricalSemester = isHistoricalRotationSemester();
       const slotActivation = isHistoricalSemester ? '' : `onclick="activateInlineCell('${className}', '${slotKey}', event)"`;
-      const slotInteraction = isHistoricalSemester ? '' : 'cursor-pointer hover:bg-[#F8EADD]';
+      const slotInteraction = isHistoricalSemester ? '' : 'cursor-pointer hover:bg-[#FCE8D4]';
 
       if (!slotInfo || !slotInfo.code) {
         if (isG7P1) {
           // 七年級首時段預設活動：僅簡潔顯示「參觀圖書館＆新生齊步走」，不加「來自【圖書館】」與提示說明
           return `<div ${slotActivation}
-          class="bg-[#FFF4E8] p-3 rounded-xl ${slotInteraction} border-none shadow-none transition flex items-center justify-center min-h-[58px]">
+          class="bg-[#FFF3E5] p-3 rounded-xl ${slotInteraction} border-none shadow-none transition flex items-center justify-center min-h-[58px]">
               <div class="font-bold text-[#2C5E43] text-sm lg:text-base leading-snug text-center">
                 參觀圖書館＆新生齊步走
               </div>
@@ -7508,17 +7508,17 @@
       const book = getBookByCode(slotInfo.code);
       const title = book ? sanitizeTitle(book.title) : `書號無效，請重新指定（${slotInfo.code}）`;
       
-      // 已建立後續學期的舊排程一律以淡橘色顯示，並受清除按鈕保護。
-      // 最新學期仍依來源區分：手動指定為淡粉、教師選書匯入為淡藍、系統隨機分派為淡綠。
+      // 已建立後續學期的舊排程與七年級首時段活動統一使用同一淡橘色，舊排程並受清除按鈕保護。
+      // 最新學期仍依來源區分：手動指定為溫柔淡粉、教師選書匯入為溫柔淡藍、系統隨機分派為溫柔淡綠。
       const isSpecified = slotInfo.manualSpecified === true;
       const isTeacherSelection = slotInfo.selectionSource === 'teacher';
       const cardBg = isHistoricalSemester
-        ? 'bg-[#FFF1E2]'
+        ? 'bg-[#FFF3E5]'
         : isSpecified
-          ? 'bg-[#FFEAF0] hover:bg-[#FFDEE8]'
+          ? 'bg-[#FFF0F4] hover:bg-[#FFE4EC]'
           : isTeacherSelection
-            ? 'bg-[#E5F5FF] hover:bg-[#D9EFFD]'
-            : 'bg-[#E4FAE9] hover:bg-[#D8F5E1]';
+            ? 'bg-[#EAF7FF] hover:bg-[#DEF1FE]'
+            : 'bg-[#E9FBED] hover:bg-[#DDF6E3]';
       
       const fromPlace = slotInfo.fromPlace || "圖書館";
       const toPlace = slotInfo.toPlace || "圖書館";
